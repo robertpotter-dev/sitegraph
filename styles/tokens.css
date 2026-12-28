@@ -1,0 +1,132 @@
+/* Design tokens. Every color, size and face used anywhere in the app is named here. */
+
+@font-face {
+  font-family: Inter;
+  src: url('./fonts/inter-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url('./fonts/inter-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url('./fonts/inter-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('./fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Hues. Neutrals carry a trace of the brand blue so paper and ink feel related. */
+  --h-blue: 250;
+  --h-amber: 75;
+  --h-red: 25;
+  --h-green: 145;
+  --h-violet: 290;
+  --h-neutral: 260;
+  --c-neutral: 0.015;
+
+  /* Surfaces and ink */
+  --paper: oklch(98% var(--c-neutral) var(--h-neutral));
+  --surface: oklch(100% 0 0);
+  --sunken: oklch(96% var(--c-neutral) var(--h-neutral));
+  --ink: oklch(25% var(--c-neutral) var(--h-neutral));
+  --dim: oklch(45% var(--c-neutral) var(--h-neutral));
+  --faint: oklch(53% var(--c-neutral) var(--h-neutral));
+  --hair: oklch(92% var(--c-neutral) var(--h-neutral));
+  --hair-strong: oklch(84% var(--c-neutral) var(--h-neutral));
+  /* Around what can be typed in or chosen from: 3 to 1 against anything it lies on. */
+  --edge: oklch(62% var(--c-neutral) var(--h-neutral));
+  --fall: 0 12px 32px -12px; /* where the shadow of what floats goes */
+  --shadow:
+    0 1px 2px oklch(25% var(--c-neutral) var(--h-neutral) / 0.06),
+    var(--fall) oklch(25% var(--c-neutral) var(--h-neutral) / 0.18);
+
+  /* Accent and status. Each has a strong form for marks and a soft form for fills. */
+  --blue: #133eff;
+  --blue-ink: oklch(42% 0.2 var(--h-blue));
+  --blue-soft: oklch(95% 0.035 var(--h-blue));
+  --amber: oklch(72% 0.15 var(--h-amber));
+  --amber-ink: oklch(45% 0.1 var(--h-amber));
+  --amber-soft: oklch(95% 0.045 var(--h-amber));
+  --green: oklch(62% 0.15 var(--h-green));
+  --green-ink: oklch(42% 0.11 var(--h-green));
+  --green-soft: oklch(95% 0.04 var(--h-green));
+  --red: oklch(58% 0.17 var(--h-red));
+  --red-ink: oklch(45% 0.15 var(--h-red));
+  --red-soft: oklch(95% 0.035 var(--h-red));
+  --violet: oklch(60% 0.15 var(--h-violet));
+  --violet-ink: oklch(44% 0.14 var(--h-violet));
+  --violet-soft: oklch(95% 0.035 var(--h-violet));
+
+  /* Type */
+  --sans: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --fs-micro: 0.6875rem;
+  --fs-small: 0.8125rem;
+  --fs-body: 0.9375rem;
+  --fs-title: 1.375rem;
+  --fs-display: 1.75rem;
+  --track-caps: 0.14em;
+
+  /* Shape and rhythm */
+  --radius-sm: 0.375rem;
+  --radius: 0.5rem;
+  --radius-lg: 0.75rem;
+  --gap-1: 0.25rem;
+  --gap-2: 0.5rem;
+  --gap-3: 0.75rem;
+  --gap-4: 1rem;
+  --gap-5: 1.5rem;
+  --gap-6: 2.25rem;
+  --rail: 14.5rem;
+  --control: 2.25rem;
+  --dock: 3.75rem;
+  --dock-bottom: max(1rem, calc(env(safe-area-inset-bottom) - 0.25rem));
+  --under-bar: 0px; /* on a phone, how far what fills the screen goes on under the browser's bar */
+  --quick: 120ms;
+}
+
+/* Paper is always light: browsers leave out backgrounds, so light text would not show. */
+@media not print {
+  [data-theme='dark'] {
+    color-scheme: dark;
+    --paper: oklch(0% 0 0);
+    --surface: oklch(14% var(--c-neutral) var(--h-neutral));
+    --sunken: oklch(9% var(--c-neutral) var(--h-neutral));
+    --ink: oklch(93% var(--c-neutral) var(--h-neutral));
+    --dim: oklch(72% var(--c-neutral) var(--h-neutral));
+    --faint: oklch(62% var(--c-neutral) var(--h-neutral));
+    --hair: oklch(25% var(--c-neutral) var(--h-neutral));
+    --hair-strong: oklch(38% var(--c-neutral) var(--h-neutral));
+    --edge: oklch(50% var(--c-neutral) var(--h-neutral));
+    --fall: 0 16px 40px -12px;
+    --shadow: 0 1px 2px oklch(0% 0 0 / 0.5), var(--fall) oklch(0% 0 0 / 0.8);
+
+    --blue: oklch(70% 0.16 var(--h-blue));
+    --blue-ink: oklch(80% 0.11 var(--h-blue));
+    --blue-soft: oklch(24% 0.07 var(--h-blue));
+    --amber: oklch(80% 0.14 var(--h-amber));
+    --amber-ink: oklch(84% 0.11 var(--h-amber));
+    --amber-soft: oklch(25% 0.05 var(--h-amber));
+    --green: oklch(74% 0.15 var(--h-green));
+    --green-ink: oklch(82% 0.12 var(--h-green));
+    --green-soft: oklch(24% 0.05 var(--h-green));
+    --red: oklch(68% 0.17 var(--h-red));
+    --red-ink: oklch(80% 0.11 var(--h-red));
+    --red-soft: oklch(25% 0.06 var(--h-red));
+    --violet: oklch(72% 0.14 var(--h-violet));
+    --violet-ink: oklch(82% 0.1 var(--h-violet));
+    --violet-soft: oklch(25% 0.06 var(--h-violet));
+  }
+}

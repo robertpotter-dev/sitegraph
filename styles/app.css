@@ -1,0 +1,3334 @@
+/* Layout and components. Colors, sizes and faces come from tokens.css. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* The text size is set on body, not here: a size on the root would rescale every rem,
+   and fields would fall under the 16px that keeps iOS from zooming in on them. */
+html {
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+  /* What a finger is on lights up. Left to itself a phone uses a gray that nobody sees in dark. */
+  -webkit-tap-highlight-color: color-mix(in oklch, var(--blue) 16%, transparent);
+}
+
+/* A phone browser paints the strip beside its own buttons in the page's colour. When the
+   menu dims the page, the page's colour dims too so the strip goes with it. A panel's own
+   backdrop already reaches the strip. */
+/* Keeps the page itself from dimming twice when the colour behind it dims. */
+#app {
+  background: var(--paper);
+}
+html:has(.scrim) {
+  background: color-mix(in oklch, oklch(20% 0.02 var(--h-neutral)) 45%, var(--paper));
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font: 400 var(--fs-body) / 1.5 var(--sans);
+  font-feature-settings: 'cv11', 'ss03';
+  /* Lines break where the paragraph reads best, not wherever the last word happens to
+     fall, so one more letter or one less pixel does not strand a word on its own line. */
+  text-wrap: pretty;
+}
+
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1 {
+  font-size: var(--fs-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+/* The name of a network or an address. */
+h1.mono {
+  font-size: calc(0.92 * var(--fs-display));
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Two quick taps on Undo are two steps back, not a wish to see it bigger. */
+a,
+button,
+label,
+select,
+summary {
+  touch-action: manipulation;
+}
+/* And a finger that rests on a button does not want to copy its words. */
+button,
+summary {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+/* After a tap or a click nobody asks where the keyboard is, except in a field. */
+[data-pointed] :focus-visible:not(input, select, textarea) {
+  outline: none;
+}
+
+.mono,
+kbd {
+  font-family: var(--mono);
+  font-size: 0.92em;
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: var(--dim);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* What the screen shows in another way. */
+.print-only {
+  display: none;
+}
+
+.kind {
+  color: var(--dim);
+  font-weight: 600;
+}
+
+.eyebrow {
+  font: 400 var(--fs-micro) / 1.4 var(--mono);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--blue-ink);
+}
+
+.link {
+  color: var(--blue-ink);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--quick);
+
+  @media (hover: hover) {
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+}
+
+.icon {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  .solid {
+    fill: currentColor;
+    stroke: none;
+  }
+}
+
+.mark {
+  rect {
+    fill: var(--blue);
+  }
+  line {
+    stroke: #fff;
+    stroke-width: 50;
+  }
+  circle {
+    fill: #fff;
+  }
+}
+
+/* ---------- controls ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-2);
+  min-height: var(--control);
+  padding: 0 var(--gap-3);
+  border: 1px solid var(--hair-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background var(--quick),
+    border-color var(--quick);
+
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      border-color: var(--faint);
+    }
+  }
+  &:disabled {
+    color: var(--faint);
+    cursor: default;
+  }
+}
+
+.btn-primary {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+
+  [data-theme='dark'] & {
+    color: #000;
+  }
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      filter: brightness(1.1);
+      border-color: var(--blue);
+    }
+  }
+}
+
+.btn-danger {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+
+  [data-theme='dark'] & {
+    color: #000;
+  }
+}
+
+.btn-quiet,
+.btn-quiet-danger {
+  border-color: transparent;
+  background: transparent;
+  color: var(--dim);
+
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      background: var(--sunken);
+      border-color: transparent;
+      color: var(--ink);
+    }
+  }
+}
+
+@media (hover: hover) {
+  .btn-quiet-danger:hover:not(:disabled) {
+    background: var(--red-soft);
+    color: var(--red-ink);
+  }
+}
+
+.icon-btn {
+  width: var(--control);
+  padding: 0;
+}
+
+/* Something to take over into another program, and the glyph that copies it. With a mouse that
+   waits until someone points at it. */
+.copyable {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-2);
+  max-width: 100%;
+
+  > :first-child {
+    min-width: 0;
+  }
+}
+.copy {
+  position: relative;
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--dim);
+  cursor: pointer;
+
+  .icon {
+    display: block;
+  }
+  /* A finger can hit it without hitting what is before it. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -0.875rem -1.25rem -0.875rem calc(-1 * var(--gap-2));
+  }
+}
+@media (hover: hover) {
+  .copy {
+    opacity: 0;
+
+    &::after {
+      inset: -0.25rem -0.5rem -0.25rem calc(-1 * var(--gap-2));
+    }
+    :is(.copyable, .rows li, .facts > div):hover &,
+    &:focus-visible {
+      opacity: 1;
+    }
+    &:hover {
+      color: var(--ink);
+    }
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap-2);
+}
+
+input:not([type='checkbox'], [type='radio']),
+select,
+textarea {
+  width: 100%;
+  min-height: var(--control);
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--surface);
+
+  &:focus-visible {
+    outline-offset: 0;
+    border-color: var(--blue);
+  }
+  &[readonly] {
+    background: var(--sunken);
+    color: var(--dim);
+  }
+  &::placeholder {
+    color: var(--faint);
+  }
+}
+
+/* One arrow drawn the same in every browser, in the text color. */
+select {
+  appearance: none;
+  padding-right: 2rem;
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position:
+    calc(100% - 1rem) 50%,
+    calc(100% - 0.6875rem) 50%;
+  background-size: 0.3125rem 0.3125rem;
+  background-repeat: no-repeat;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+textarea {
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.0625rem 0.4375rem;
+  border-radius: var(--radius-sm);
+  background: var(--sunken);
+  color: var(--dim);
+  font: 400 var(--fs-micro) / 1.6 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.tag-blue {
+  background: var(--blue-soft);
+  color: var(--blue-ink);
+}
+.tag-amber {
+  background: var(--amber-soft);
+  color: var(--amber-ink);
+}
+.tag-red {
+  background: var(--red-soft);
+  color: var(--red-ink);
+}
+.tag-green {
+  background: var(--green-soft);
+  color: var(--green-ink);
+}
+.tag-violet {
+  background: var(--violet-soft);
+  color: var(--violet-ink);
+}
+
+.count {
+  margin-left: auto;
+  color: var(--faint);
+  font: 400 var(--fs-micro) var(--mono);
+}
+
+.hint {
+  color: var(--dim);
+  font-size: var(--fs-small);
+}
+
+/* ---------- frame ---------- */
+
+#app {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  height: 100dvh;
+}
+
+.skip {
+  position: absolute;
+  left: -100rem;
+
+  &:focus {
+    left: var(--gap-3);
+    top: var(--gap-3);
+    z-index: 10;
+  }
+}
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-4);
+  padding: var(--gap-4) var(--gap-3);
+  padding-left: max(var(--gap-3), env(safe-area-inset-left));
+  border-right: 1px solid var(--hair);
+  background: var(--surface);
+  overflow-y: auto;
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-2);
+    padding: 0 var(--gap-2);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+
+    .mark {
+      width: 1.375rem;
+      height: 1.375rem;
+    }
+  }
+
+  .site {
+    padding: var(--gap-3) var(--gap-2);
+    border-block: 1px solid var(--hair);
+    min-width: 0;
+  }
+  .site-name {
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .file {
+    display: flex;
+    gap: 0.4375rem;
+    color: var(--dim);
+    font-size: var(--fs-micro);
+    line-height: 1.5;
+
+    .dot {
+      flex: none;
+      width: 0.4375rem;
+      height: 0.4375rem;
+      margin-top: 0.375rem;
+      border-radius: 50%;
+      background: var(--green);
+    }
+  }
+  .file-dirty .dot {
+    background: var(--amber);
+  }
+  .file-note {
+    font-size: var(--fs-micro);
+  }
+  .file-check {
+    width: 100%;
+    margin-top: var(--gap-2);
+  }
+
+  nav {
+    flex: 1;
+
+    .eyebrow {
+      margin: var(--gap-4) var(--gap-2) var(--gap-1);
+      color: var(--faint);
+    }
+    a {
+      display: flex;
+      align-items: center;
+      gap: var(--gap-2);
+      padding: 0.4375rem var(--gap-2);
+      border-radius: var(--radius);
+      color: var(--dim);
+      font-size: var(--fs-small);
+      font-weight: 600;
+
+      @media (hover: hover) {
+        &:hover {
+          background: var(--sunken);
+          color: var(--ink);
+        }
+      }
+      &[aria-current] {
+        background: var(--blue-soft);
+        color: var(--blue-ink);
+
+        .count {
+          color: inherit;
+        }
+      }
+    }
+  }
+
+  .rail-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .rail-close {
+    display: none;
+  }
+  /* When the menu is taller than the screen the sections scroll, and the name above
+     them and the buttons below stay put. The last one in view fades, so it shows. */
+  nav {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding-bottom: var(--gap-5);
+    overflow-y: auto;
+    mask-image: linear-gradient(#000 calc(100% - var(--gap-5)), transparent);
+  }
+  .rail-foot {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--gap-1);
+
+    .icon-btn {
+      margin-left: auto;
+    }
+  }
+}
+
+/* What scrolls beside the navigation. It is the box its hidden labels are placed in: without
+   that they would count as part of the window, and the whole app could be scrolled away. */
+.main {
+  --topbar: calc(var(--control) + 2 * var(--gap-3) + 1px);
+  position: relative;
+  min-width: 0;
+  overflow-y: auto;
+  scroll-padding-top: 4.5rem;
+  scrollbar-gutter: stable;
+}
+
+main {
+  container: page / inline-size;
+
+  /* It takes the keyboard when it is new, so that Tab starts at its first control. */
+  &:focus {
+    outline: none;
+  }
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: var(--gap-3);
+  /* In a very wide window it ends where the page under it does. */
+  --edge-room: max(0rem, (100% - 78rem) / 2);
+  padding: var(--gap-3) calc(var(--edge-room) + var(--gap-5));
+  padding-right: max(var(--edge-room) + var(--gap-5), env(safe-area-inset-right));
+  border-bottom: 1px solid var(--hair);
+  background: color-mix(in oklch, var(--paper) 88%, transparent);
+  backdrop-filter: blur(12px);
+
+  .actions {
+    margin-left: auto;
+    flex-wrap: nowrap;
+  }
+}
+
+/* Which site this is, where neither the menu nor the search box is there to be seen. */
+.topbar-site {
+  display: none;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.searchbox {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-2);
+  width: min(26rem, 100%);
+  min-height: var(--control);
+  padding: 0 var(--gap-3);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--faint);
+  font-size: var(--fs-small);
+  text-align: left;
+  cursor: text;
+
+  kbd {
+    margin-left: auto;
+    font-size: var(--fs-micro);
+  }
+}
+
+.menu {
+  position: fixed;
+  inset: auto; /* under its button, see app.js */
+  overflow-y: auto;
+  margin: 0;
+  padding: var(--gap-1);
+  min-width: 11rem;
+  border: 1px solid var(--hair-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+
+  /* It stays put while the columns scroll behind it, with a shade above it for as long as
+     there are more of them. A menu that does not scroll has no timeline, and so no shade. */
+  .ticks + button {
+    position: sticky;
+    bottom: calc(var(--gap-1) * -1);
+    margin-top: var(--gap-1);
+    border-top: 1px solid var(--hair);
+    border-radius: 0;
+    background: var(--surface);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: auto 0 calc(100% + 1px);
+      height: var(--gap-4);
+      background: linear-gradient(transparent, var(--hair-strong));
+      opacity: 0;
+      pointer-events: none;
+      animation: more-below linear;
+      animation-timeline: scroll();
+    }
+  }
+
+  button {
+    display: block;
+    width: 100%;
+    padding: 0.4375rem var(--gap-3);
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: none;
+    font-size: var(--fs-small);
+    text-align: left;
+    cursor: pointer;
+
+    &:focus-visible {
+      background: var(--blue-soft);
+      color: var(--blue-ink);
+    }
+    @media (hover: hover) {
+      &:hover {
+        background: var(--blue-soft);
+        color: var(--blue-ink);
+      }
+    }
+  }
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-2);
+    padding: 0.375rem var(--gap-3);
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-small);
+    cursor: pointer;
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--blue-soft);
+      }
+    }
+  }
+  /* More than one column can hold in most windows. */
+  .ticks:has(label:nth-child(16)) {
+    columns: 2;
+    column-gap: 0;
+  }
+}
+
+@keyframes more-below {
+  0%,
+  95% {
+    opacity: 0.6;
+  }
+}
+
+/* ---------- pages ---------- */
+
+.page {
+  display: grid;
+  gap: var(--gap-5);
+  max-width: 78rem;
+  margin-inline: auto;
+  padding: var(--gap-5) var(--gap-5) var(--gap-6);
+}
+
+/* The top of every page. Its buttons are at the right end of the first line, on every page and
+   at every size: under those for the whole site, which are at the right end of the top bar. */
+.page-head {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--gap-3);
+
+  > * {
+    grid-column: 1 / -1;
+  }
+  > :first-child {
+    grid-area: 1 / 1;
+  }
+  > .actions {
+    grid-area: 1 / 2;
+    align-self: start;
+    flex-wrap: nowrap;
+  }
+  /* As high as a button, so that a title is in the same place with and without one. */
+  h1 {
+    padding-block: calc((var(--control) - 1lh) / 2);
+    text-wrap: balance;
+  }
+  .sub {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--gap-2);
+    color: var(--dim);
+
+    &:empty {
+      display: none;
+    }
+  }
+}
+/* What narrows a list is on the same line, and gives way when the window does. Only on the very
+   narrowest phones is it the title that takes two lines, so that the roles can still be read. */
+.page-head:has(> .filters) {
+  grid-template-columns: auto minmax(7rem, 1fr) auto;
+  gap: var(--gap-2);
+
+  > .filters {
+    grid-area: 1 / 2;
+    align-self: start;
+    justify-content: flex-end;
+    margin-left: var(--gap-2);
+  }
+  > .actions {
+    grid-area: 1 / 3;
+  }
+  /* Right under the text of the title, where there is space before the list: so nothing moves
+     when it comes and goes. */
+  .shown {
+    position: absolute;
+    top: calc(100% - (var(--control) - 2.25rem) / 2);
+    left: 0;
+    font-size: var(--fs-small);
+    line-height: 1.2;
+  }
+}
+
+/* The way back to the list that a record is in. */
+.up {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--gap-1);
+  min-height: var(--control);
+  margin-left: -0.3125rem; /* the arrow starts that far into its icon */
+  color: var(--dim);
+  font-size: var(--fs-small);
+  font-weight: 600;
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--blue-ink);
+    }
+  }
+}
+
+.lede {
+  max-width: 62ch;
+  color: var(--dim);
+  font-size: 1.0625rem;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+  gap: var(--gap-5);
+  align-items: start;
+
+  > div {
+    display: grid;
+    gap: var(--gap-5);
+    min-width: 0;
+  }
+}
+
+.sheet {
+  --inset: var(--gap-4);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* whatever is in it, however long, it stays as wide */
+  gap: var(--gap-3);
+  padding: var(--inset);
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  min-width: 0;
+}
+
+/* Sentences keep a readable length however wide the panel is. */
+.sheet p {
+  max-width: 70ch;
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-3);
+  min-height: 1.5rem;
+
+  .btn {
+    min-height: 1.75rem;
+  }
+  .icon-btn {
+    width: 1.75rem;
+  }
+}
+
+.figure {
+  font-size: var(--fs-title);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+
+  .muted {
+    font-size: var(--fs-body);
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: var(--gap-3) var(--gap-4);
+
+  dt {
+    color: var(--dim);
+    font-size: var(--fs-small);
+  }
+  dd {
+    overflow-wrap: anywhere;
+  }
+}
+.facts-tight {
+  grid-template-columns: 1fr;
+  gap: var(--gap-2);
+
+  > div {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: var(--gap-3);
+  }
+}
+
+.rows li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--gap-3);
+  padding: var(--gap-2) 0;
+  border-top: 1px solid var(--hair);
+
+  &:first-child {
+    border-top: 0;
+  }
+  > :last-child:not(:first-child) {
+    margin-left: auto;
+    text-align: right;
+  }
+  .btn {
+    min-height: 1.5rem;
+    align-self: center;
+  }
+  /* Its words end where everything else in the list does. */
+  > :is(.btn-quiet, .btn-quiet-danger) {
+    flex: none;
+    margin-right: calc(-1 * var(--gap-3) - 1px);
+  }
+  &:has(> .btn) {
+    align-items: center;
+  }
+  time {
+    flex: none;
+    font-size: var(--fs-small);
+    white-space: nowrap;
+  }
+}
+/* An address cannot break. In a narrow window its network goes below it, and the button that
+   releases it stays where it is. */
+.address {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--gap-3);
+}
+/* What happened to a record goes on in a second line before the name of the record does. */
+.changes li > a {
+  flex: none;
+  max-width: 45%;
+}
+.plain li {
+  padding: 0.125rem 0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-2);
+
+  li {
+    padding: 0.25rem 0.625rem;
+    border: 1px solid var(--hair);
+    border-radius: 99rem;
+    font-size: var(--fs-small);
+  }
+}
+
+.timeline li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--gap-3);
+  padding: 0.375rem 0 0.375rem var(--gap-3);
+  border-left: 1px solid var(--hair-strong);
+  font-size: var(--fs-small);
+
+  time {
+    flex: none;
+    color: var(--faint);
+  }
+}
+
+details summary {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-2);
+  cursor: pointer;
+  color: var(--dim);
+  font-size: var(--fs-small);
+  font-weight: 600;
+
+  &::before {
+    content: '';
+    flex: none;
+    width: 0.4375rem;
+    height: 0.4375rem;
+    margin-inline: 0.125rem;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    rotate: -45deg;
+    transition: rotate var(--quick);
+  }
+}
+details[open] > summary::before {
+  translate: 0 -0.125rem;
+  rotate: 45deg;
+}
+.group {
+  padding: var(--gap-2) 0;
+  border-top: 1px solid var(--hair);
+
+  summary {
+    color: var(--ink);
+  }
+  li:last-child {
+    padding-bottom: 0;
+  }
+}
+/* A list with nothing else in its panel has the space around it from the panel. */
+.sheet > .rows:only-child li {
+  &:first-child {
+    padding-top: 0;
+  }
+  &:last-child {
+    padding-bottom: 0;
+  }
+}
+
+.empty {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--gap-3);
+  max-width: 34rem;
+  padding: var(--gap-6) var(--gap-5);
+  border: 1px dashed var(--hair-strong);
+  border-radius: var(--radius-lg);
+
+  h2 {
+    font-size: var(--fs-title);
+  }
+  p {
+    color: var(--dim);
+  }
+}
+
+/* ---------- tables ---------- */
+
+.filters {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-2);
+
+  .filter-box {
+    display: flex;
+    flex: 1 1 10rem;
+    max-width: 20rem;
+    align-items: center;
+    gap: var(--gap-2);
+    min-height: var(--control);
+    padding-left: 0.625rem;
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--faint);
+
+    &:focus-within {
+      border-color: var(--blue);
+      outline: 2px solid var(--blue);
+      outline-offset: 0;
+    }
+    input {
+      min-width: 0;
+      min-height: 0;
+      padding-block: 0;
+      padding-left: 0;
+      border: 0;
+      background: none;
+      color: var(--ink);
+
+      &:focus-visible {
+        outline: none;
+      }
+    }
+  }
+  /* As wide as the longest role, unless someone made one with a very long name. */
+  select {
+    width: auto;
+    min-width: 6.5rem;
+    max-width: 10rem;
+    font-size: var(--fs-small);
+    text-overflow: ellipsis;
+  }
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+
+  .sheet & {
+    border: 0;
+    border-radius: 0;
+    --side: var(--inset);
+    margin-inline: calc(var(--inset) * -1);
+
+    /* What is in it starts right under the heading of the card, and ends where that ends. */
+    :is(th, td):first-child {
+      padding-left: var(--side);
+    }
+    :is(th, td):last-child {
+      padding-right: var(--side);
+    }
+  }
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--fs-small);
+
+  th {
+    height: 2rem;
+    padding: 0 var(--gap-3);
+    border-bottom: 1px solid var(--hair);
+    background: var(--surface);
+    color: var(--dim);
+    font: 600 var(--fs-micro) var(--sans);
+    text-align: left;
+    white-space: nowrap;
+  }
+  td {
+    padding: 0.5625rem var(--gap-3);
+    border-top: 1px solid var(--hair);
+    background: var(--surface);
+    line-height: 1.25rem; /* whole pixels, or the text of a row is not on one line in every row */
+    vertical-align: middle;
+  }
+  tbody tr:first-child td {
+    border-top: 0;
+  }
+  tr[data-href] {
+    cursor: pointer;
+
+    @media (hover: hover) {
+      &:hover td {
+        background: var(--sunken);
+      }
+    }
+  }
+  .num {
+    text-align: right;
+  }
+  td.num {
+    font-family: var(--mono);
+  }
+  strong {
+    font-weight: 600;
+  }
+  td:first-child {
+    min-width: 12rem;
+  }
+  .clip {
+    display: block;
+    max-width: 22rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  select {
+    min-height: 1.875rem;
+    padding-block: 0.125rem;
+  }
+}
+
+/* A heading that sorts the table takes the whole cell, so that it is easy to hit. */
+.sort {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-1);
+  width: calc(100% + 2 * var(--gap-3));
+  height: 100%;
+  margin-inline: calc(var(--gap-3) * -1);
+  padding: 0 var(--gap-3);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .icon {
+    flex: none;
+    width: 0.75rem;
+    height: 0.75rem;
+    color: var(--edge);
+  }
+  .num & {
+    justify-content: flex-end;
+  }
+  [aria-sort] &,
+  [aria-sort] & .icon {
+    color: var(--ink);
+  }
+  @media (hover: hover) {
+    &:hover,
+    &:hover .icon {
+      color: var(--ink);
+    }
+  }
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
+/* ---------- shortening ---------- */
+
+/* Finder-style: the start gives way, the end is kept, and the ellipsis lands between. */
+.part {
+  display: inline-block;
+}
+.mid {
+  position: relative; /* holds the hidden whole name, which must not widen the page */
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  vertical-align: bottom;
+
+  > [aria-hidden] {
+    user-select: none;
+  }
+}
+.mid-a {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre;
+}
+.mid-b {
+  flex: none;
+  white-space: pre;
+}
+
+/* A table of one line a row. Its headings stay in view under the top bar. */
+.table-fit {
+  container: table / inline-size;
+  overflow: clip;
+
+  .table {
+    table-layout: fixed;
+  }
+  th {
+    position: sticky;
+    top: var(--topbar);
+    z-index: 1;
+  }
+  th,
+  td {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .table td:first-child {
+    min-width: 0;
+  }
+  td .tag {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: top; /* browsers do not agree on what line the text of such a box is */
+  }
+  /* Going up with the keyboard, a row comes out from under the headings. */
+  td a {
+    scroll-margin-top: 2.5rem;
+  }
+  /* Two things in one cell: the first shortens, the second stays whole unless it is long too. */
+  .row-link,
+  .pair {
+    display: flex;
+    align-items: baseline;
+    gap: 0.375rem;
+    min-width: 0;
+
+    /* The other font stands lower in its line, and would make the row a pixel higher. */
+    > .mono {
+      line-height: 1rem;
+    }
+  }
+  .pair > :last-child {
+    flex: none;
+  }
+  .pair > .mid:last-child {
+    flex: 0 1000000 auto; /* so many times faster that the name before it keeps its size */
+    min-width: 9ch;
+  }
+  /* What does not fit beside the name goes to a second line, which is not there to see. Half
+     of a hostname would say nothing. */
+  .row-link {
+    flex-wrap: wrap;
+    max-height: 1lh;
+    overflow: hidden;
+  }
+}
+
+/* The font size of the box is the least width that the table asks for. With less than that it
+   scrolls sideways, with more room for each column, and the first one stays where it is. */
+@container table (width < 1em) {
+  .table-scroll {
+    overflow-x: auto;
+  }
+  .table-fit .table {
+    min-width: var(--scrolled);
+  }
+  .table-fit th {
+    top: auto;
+  }
+  .table-fit :is(th, td):first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    box-shadow: 1px 0 var(--hair);
+  }
+  /* No line beside it until others have gone behind it. */
+  @supports (animation-timeline: scroll()) {
+    .table-fit :is(th, td):first-child {
+      box-shadow: none;
+      animation: covers linear both;
+      animation-timeline: scroll(x);
+      animation-range: 0 1.5rem;
+    }
+  }
+}
+@keyframes covers {
+  to {
+    box-shadow:
+      1px 0 var(--hair),
+      0.75rem 0 0.75rem -0.75rem oklch(25% var(--c-neutral) var(--h-neutral) / 0.25);
+  }
+}
+
+/* Columns step aside as the table narrows, least important first. */
+@container table (width < 64rem) {
+  .min-64 {
+    display: none;
+  }
+}
+@container table (width < 60rem) {
+  .min-60 {
+    display: none;
+  }
+}
+@container table (width < 52rem) {
+  .min-52 {
+    display: none;
+  }
+}
+@container table (width < 44rem) {
+  .min-44 {
+    display: none;
+  }
+}
+@container table (width < 40rem) {
+  .min-40 {
+    display: none;
+  }
+}
+@container table (width < 36rem) {
+  .min-36 {
+    display: none;
+  }
+}
+@container table (width < 28rem) {
+  .min-28,
+  .table-fit .shy {
+    display: none;
+  }
+  .table-fit .table :is(th, td) {
+    padding-inline: var(--gap-2);
+  }
+}
+
+/* ---------- overview ---------- */
+
+/* The drawing runs across when its columns fit and down the page when they do not, whatever
+   the reason for the squeeze: a phone, a fold, or the menu beside it. Four columns need
+   47rem. The em below is the font size set here, so fewer columns ask for less, and more for
+   more. */
+.shape-fit {
+  container: shape / inline-size;
+  padding: var(--gap-4);
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  font-size: 0.5rem;
+
+  &:has(.shape > :nth-child(3)) {
+    font-size: 0.75rem;
+  }
+  &:has(.shape > :nth-child(4)) {
+    font-size: 1rem;
+  }
+  &:has(.shape > :nth-child(5)) {
+    font-size: 1.25rem;
+  }
+  &:has(.shape > :nth-child(6)) {
+    font-size: 1.5rem;
+  }
+  &:has(.shape > :nth-child(7)) {
+    font-size: 1.76rem;
+  }
+}
+
+.shape {
+  display: flex;
+  align-items: stretch;
+  gap: var(--gap-5);
+}
+
+.shape-layer {
+  position: relative;
+  display: grid;
+  flex: 1 1 0;
+  align-content: center;
+  gap: var(--gap-2);
+  min-width: 10.5rem;
+
+  /* A rule from each layer to the one it feeds. */
+  & + &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: calc(var(--gap-5) * -1);
+    width: var(--gap-5);
+    border-top: 1px solid var(--hair-strong);
+  }
+}
+
+.shape-box {
+  position: relative;
+  z-index: 1; /* over the rules between the layers */
+  display: grid;
+  gap: 0.125rem;
+  padding: var(--gap-2) var(--gap-3);
+  border: 1px solid var(--hair-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: var(--fs-small);
+  transition: border-color var(--quick);
+
+  @media (hover: hover) {
+    &:is(a):hover {
+      border-color: var(--blue);
+    }
+  }
+  &.shape-source {
+    border-style: dashed;
+  }
+}
+
+.shape-fit .meter {
+  height: 3px;
+  margin-top: var(--gap-1);
+  border-radius: 2px;
+  background: var(--sunken);
+  overflow: hidden;
+
+  span {
+    display: block;
+    height: 100%;
+    background: var(--blue);
+  }
+}
+
+/* What a bigger site hangs from, and under it the closets. A rule comes down from the last box
+   to the one that they all share. */
+.shape:has(+ .closets) .shape-layer:last-child:not(:first-child)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  bottom: calc(var(--gap-4) * -1);
+  left: 50%;
+  border-left: 1px solid var(--hair-strong);
+}
+
+.closets {
+  columns: 17rem;
+  column-gap: var(--gap-5);
+  margin-top: var(--gap-4);
+  padding-top: var(--gap-4);
+  border-top: 1px solid var(--hair-strong);
+  font-size: var(--fs-small);
+}
+
+.closet {
+  break-inside: avoid;
+
+  /* Not a margin: Safari puts that at the top of the next column, which then starts lower. */
+  &:not(:last-child) {
+    padding-bottom: var(--gap-4);
+  }
+
+  /* One with more in it than fits in a column goes on in the next. */
+  &:has(li:nth-child(8)) {
+    break-inside: auto;
+  }
+  header {
+    display: flex;
+    break-after: avoid;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--gap-2);
+    padding: 0 var(--gap-2) var(--gap-1);
+
+    > span {
+      flex: none;
+      font-size: var(--fs-micro);
+    }
+  }
+  h2 {
+    font-size: var(--fs-small);
+
+    .muted {
+      font-weight: 400;
+    }
+  }
+  li {
+    break-inside: avoid;
+  }
+}
+
+.closet-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 var(--gap-3);
+  margin-left: calc(var(--depth) * var(--gap-3));
+  padding: var(--gap-1) var(--gap-2);
+  border-radius: var(--radius-sm);
+
+  @media (hover: hover) {
+    &:hover {
+      background: var(--sunken);
+    }
+  }
+  strong {
+    font-weight: 600;
+  }
+  .mono {
+    text-align: right;
+  }
+  .muted {
+    font-size: var(--fs-micro);
+  }
+  .meter {
+    align-self: center;
+    width: 3.5rem;
+    margin: 0;
+  }
+}
+
+@container shape (width < 47em) {
+  .shape {
+    flex-direction: column;
+    gap: var(--gap-4);
+  }
+  .shape-layer {
+    /* Each layer fills the width: one box alone, or its boxes side by side. */
+    grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr));
+
+    /* Four go two by two until there is room for all of them, not three and one. */
+    &:has(> :nth-child(4):last-child) {
+      grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(clamp(9.5rem, (39.5rem - 100%) * 999, 40%), 100%), 1fr)
+      );
+    }
+    & + &::before {
+      top: calc(var(--gap-4) * -1);
+      left: var(--gap-4);
+      width: 0;
+      height: var(--gap-4);
+      border-top: 0;
+      border-left: 1px solid var(--hair-strong);
+    }
+  }
+  .shape:has(+ .closets) .shape-layer:last-child:not(:first-child)::after {
+    left: var(--gap-4);
+  }
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: var(--gap-3);
+}
+
+.card {
+  display: grid;
+  gap: var(--gap-2);
+  padding: var(--gap-4);
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  font-size: var(--fs-small);
+  transition: border-color var(--quick);
+
+  @media (hover: hover) {
+    &:hover {
+      border-color: var(--blue);
+    }
+  }
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--gap-2);
+  }
+  .card-title {
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+}
+
+.meter {
+  height: 0.375rem;
+  border-radius: 99rem;
+  background: var(--sunken);
+  overflow: hidden;
+
+  span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--blue);
+  }
+}
+
+/* ---------- device: ports, path ---------- */
+
+.port-layout {
+  display: grid;
+  gap: var(--gap-4);
+  align-items: start;
+}
+.port-layout > :first-child {
+  container-type: inline-size;
+}
+/* The details of a port are beside a row of twelve ports. Where both do not fit, they are under
+   the ports, and those get all of the width. */
+.port-layout-across {
+  --details: 14.5rem;
+  display: flex;
+  flex-wrap: wrap;
+
+  > * {
+    flex: 1 1 var(--details);
+    min-width: 0;
+  }
+  > :first-child {
+    flex: 999 1 var(--twelve);
+    max-width: max(
+      36rem,
+      var(--twelve),
+      (var(--twelve) + var(--gap-4) + var(--details) - 100%) * 9999
+    );
+  }
+}
+
+/* Every port is at least as wide as the longest label needs. The page sets --room to the letters
+   in that, and one is 0.4125rem wide: 0.6 of the size of the type. A row has twelve ports, as on
+   the device itself, or else eight or six. Only when not even six fit it has as many as do. The
+   width of a port in a row that is too full counts as endless, so the least of these widths is
+   the one of the fullest row that fits. */
+.port-layout {
+  --port: 2rem;
+  --gap: 0.25rem;
+  --inset: var(--gap-2);
+  --least: max(var(--port), var(--room) * 0.4125rem + 0.375rem);
+  --twelve: calc(12 * var(--least) + 11 * var(--gap) + 2 * var(--inset) + 0.5rem);
+}
+.faceplate {
+  --row: calc(100cqi - 2 * var(--inset) + var(--gap));
+  --of-12: calc(var(--row) / 12 - var(--gap) - 0.5px);
+  --of-8: calc(var(--row) / 8 - var(--gap) - 0.5px);
+  --of-6: calc(var(--row) / 6 - var(--gap) - 0.5px);
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(
+      min(
+        max(var(--of-12), (var(--least) - var(--of-12)) * 9999),
+        max(var(--of-8), (var(--least) - var(--of-8)) * 9999),
+        max(var(--of-6), var(--least))
+      ),
+      1fr
+    )
+  );
+  gap: var(--gap);
+  padding: var(--inset);
+  border-radius: var(--radius);
+  background: var(--sunken);
+  font: 400 var(--fs-micro) var(--mono);
+}
+
+.port {
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--hair-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--faint);
+  font: inherit;
+  cursor: pointer;
+
+  &[aria-selected='true'] {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+  }
+}
+.port-cabled {
+  background: var(--green-soft);
+  border-color: var(--green);
+  color: var(--green-ink);
+}
+.port-trunk {
+  background: var(--blue-soft);
+  border-color: var(--blue);
+  color: var(--blue-ink);
+}
+.port-circuit {
+  background: var(--red-soft);
+  border-color: var(--red);
+  color: var(--red-ink);
+}
+
+/* The VLAN of a port is a line along its foot, so that it says so whatever else the port is. */
+.vlan-1 {
+  --vlan: oklch(65% 0.17 145);
+}
+.vlan-2 {
+  --vlan: oklch(72% 0.16 75);
+}
+.vlan-3 {
+  --vlan: oklch(62% 0.19 300);
+}
+.vlan-4 {
+  --vlan: oklch(68% 0.12 200);
+}
+.vlan-5 {
+  --vlan: oklch(66% 0.2 350);
+}
+.vlan-6 {
+  --vlan: oklch(74% 0.17 115);
+}
+.vlan-7 {
+  --vlan: oklch(64% 0.19 45);
+}
+.vlan-8 {
+  --vlan: oklch(60% 0.16 260);
+}
+.port[class*='vlan-'] {
+  box-shadow: inset 0 -0.1875rem 0 var(--vlan);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem var(--gap-3);
+  margin-top: var(--gap-2);
+  color: var(--dim);
+  font-size: var(--fs-micro);
+
+  > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+  .key {
+    width: 0.625rem;
+    height: 0.625rem;
+    border: 1px solid var(--hair-strong);
+    border-radius: 0.1875rem;
+    background: var(--surface);
+  }
+}
+
+.port-panel {
+  position: sticky; /* beside a high faceplate it stays in view */
+  top: calc(var(--topbar) + var(--gap-3));
+  scroll-margin-bottom: var(--gap-4);
+  display: grid;
+  gap: var(--gap-2);
+
+  /* The port, and then its cable, each with what can be done about it. */
+  header {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-1);
+
+    .btn {
+      min-height: 1.75rem;
+    }
+    .icon-btn {
+      display: none;
+    }
+    + header {
+      padding-top: var(--gap-2);
+      border-top: 1px solid var(--hair);
+    }
+  }
+  h3,
+  h4 {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  h3 {
+    font-size: 1.0625rem;
+  }
+  .port-facts {
+    container: facts / inline-size;
+    display: grid;
+    gap: var(--gap-3);
+  }
+  .facts-tight {
+    grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  }
+  .port-own {
+    padding-top: var(--gap-3);
+    border-top: 1px solid var(--hair);
+  }
+}
+/* On a phone, and beside the ports in a narrow window: two short columns instead of one long
+   list. In the narrowest, "Access · VLAN 30" needs all of the width. */
+@container facts (width < 25rem) {
+  .port-panel .facts-tight {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--gap-2) var(--gap-3);
+
+    > div {
+      grid-template-columns: 1fr;
+      align-content: start;
+      gap: 0;
+    }
+    dt {
+      font-size: var(--fs-micro);
+    }
+  }
+}
+@container facts (width < 16rem) {
+  .port-own > div {
+    grid-column: 1 / -1;
+  }
+}
+
+.path {
+  li {
+    position: relative;
+    padding-left: var(--gap-5);
+  }
+  li::before {
+    content: '';
+    position: absolute;
+    left: 0.3125rem;
+    top: 0.5rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border: 2px solid var(--blue);
+    border-radius: 50%;
+    background: var(--surface);
+  }
+  li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 0.5rem;
+    top: 1.125rem;
+    bottom: -0.5rem;
+    border-left: 1px solid var(--hair-strong);
+  }
+  li:not(:last-child):not(:has(.cable-note)) {
+    padding-bottom: var(--gap-3);
+  }
+  .hop {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.125rem var(--gap-2);
+  }
+  .cable-note {
+    padding: var(--gap-1) 0 var(--gap-3);
+    color: var(--faint);
+    font: 400 var(--fs-micro) var(--mono);
+  }
+  .or {
+    padding-block: var(--gap-1);
+    color: var(--dim);
+    font-size: var(--fs-small);
+  }
+}
+
+.inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-2);
+
+  input {
+    flex: 1;
+    max-width: 14rem;
+  }
+}
+
+.form-error {
+  flex-basis: 100%;
+  color: var(--red-ink);
+  font-size: var(--fs-small);
+
+  &:empty {
+    display: none;
+  }
+}
+
+/* ---------- networks ---------- */
+
+.address-map {
+  display: grid;
+  grid-template-columns: repeat(var(--per-row), minmax(0, 1fr));
+  gap: 2px;
+  max-width: 44rem;
+}
+
+.cell {
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: var(--hair);
+}
+.cell-used {
+  background: var(--blue);
+}
+.cell-gateway {
+  background: var(--red);
+}
+.cell-pool {
+  background: var(--amber-soft);
+  box-shadow: inset 0 0 0 1px var(--amber);
+}
+.cell-reserved {
+  background: var(--hair-strong);
+}
+.legend .key.cell-free {
+  background: var(--hair);
+}
+.legend .key.cell-used {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+.legend .key.cell-gateway {
+  background: var(--red);
+  border-color: var(--red);
+}
+.legend .key.cell-pool {
+  background: var(--amber-soft);
+  border-color: var(--amber);
+}
+.legend + .legend {
+  margin-top: 0.25rem;
+}
+.legend .key.vlan-key {
+  height: 0.1875rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--vlan);
+}
+.legend .key.port-cabled {
+  background: var(--green-soft);
+  border-color: var(--green);
+}
+.legend .key.port-trunk {
+  background: var(--blue-soft);
+  border-color: var(--blue);
+}
+.legend .key.port-circuit {
+  background: var(--red-soft);
+  border-color: var(--red);
+}
+
+/* ---------- places ---------- */
+
+.tree {
+  container: tree / inline-size;
+
+  ul {
+    margin-left: var(--gap-4);
+    border-left: 1px solid var(--hair);
+  }
+}
+.tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap-2);
+  padding: 0.4375rem var(--gap-3);
+  border-radius: var(--radius);
+  font-size: var(--fs-small);
+
+  @media (hover: hover) {
+    &:hover {
+      background: var(--sunken);
+    }
+  }
+  .tree-name {
+    font-size: var(--fs-body);
+    font-weight: 600;
+  }
+  .muted {
+    margin-left: auto;
+  }
+}
+
+/* Where there is no room for the counts beside the name, every row puts them beneath it,
+   so the rows match instead of some wrapping and some not. */
+@container tree (width < 30rem) {
+  .tree-row .muted {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+}
+
+/* As many racks side by side as fit; each gives up width before one drops to the next row. */
+.racks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(13.5rem, 100%), 1fr));
+  align-items: start;
+  gap: var(--gap-4);
+}
+
+.rack {
+  min-width: 0;
+
+  figcaption {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: var(--gap-2);
+    font-weight: 600;
+  }
+  ol {
+    padding: 0.25rem;
+    border: 1px solid var(--hair-strong);
+    border-radius: var(--radius);
+    background: var(--sunken);
+  }
+}
+
+.unit {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--gap-2);
+  min-height: 1.75rem;
+  margin: 2px 0;
+  padding: 0 var(--gap-2);
+  border: 1px solid var(--hair-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-size: var(--fs-small);
+
+  .mono {
+    color: var(--faint);
+  }
+}
+.unit-empty {
+  border-style: dashed;
+  background: none;
+  color: var(--faint);
+  font-size: var(--fs-micro);
+}
+
+/* ---------- map ---------- */
+
+/* The map is for looking at, so it runs edge to edge under the top bar. */
+#app:has(.page-map) {
+  height: calc(100dvh + var(--under-bar));
+  overflow: clip;
+}
+.main:has(.page-map) {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh + var(--under-bar));
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+main:has(> .page-map) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.page-map {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+/* It scrolls like any other part of a page. Fingers do not scroll it by themselves: a browser
+   would do nothing else with them until the map stands still, so map-view.js moves it. */
+.map-frame {
+  display: flex;
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  /* So that nothing ends under the controls, or under the bar of a phone's browser. */
+  padding-bottom: calc(var(--control) + 2 * var(--gap-5) + var(--under-bar));
+  background: var(--surface);
+  touch-action: none;
+  cursor: grab;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+
+  &.dragging,
+  &.dragging a {
+    cursor: grabbing;
+  }
+}
+.map-tools {
+  position: absolute;
+  left: var(--gap-4);
+  bottom: var(--gap-5);
+  z-index: 1;
+  display: flex;
+  gap: var(--gap-2);
+
+  > :not(.sr-only) {
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+}
+
+/* Buttons that belong together, joined into one control. */
+.seg {
+  display: inline-flex;
+
+  .btn {
+    border-radius: 0;
+  }
+  .btn + .btn {
+    margin-left: -1px;
+  }
+  .btn:first-child {
+    border-radius: var(--radius) 0 0 var(--radius);
+  }
+  .btn:last-child {
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+}
+
+.map {
+  flex: none;
+  height: auto;
+  margin: auto; /* smaller than its frame, it stands in the middle */
+  overflow: visible; /* the dots go on around it */
+  font-family: var(--sans);
+  transform-origin: 0 0;
+
+  text {
+    fill: var(--ink);
+    font-size: 12px;
+  }
+  /* Dots and no lines, because every line on the map is a cable. */
+  .map-dots {
+    fill: none;
+    stroke: var(--hair-strong);
+    stroke-linecap: round;
+    pointer-events: none;
+  }
+  .map-link {
+    fill: none;
+    stroke: var(--faint);
+    stroke-width: 1.25;
+  }
+  /* Drawn under a line that crosses others, so that it passes over them, not into them. */
+  .map-over {
+    fill: none;
+    stroke: var(--surface);
+    stroke-width: 6;
+  }
+  .map-box {
+    fill: var(--surface);
+    stroke: var(--hair-strong);
+    transition: stroke var(--quick);
+  }
+  a:focus-visible .map-box {
+    stroke: var(--blue);
+    stroke-width: 1.5;
+  }
+  @media (hover: hover) {
+    a:hover .map-box {
+      stroke: var(--blue);
+      stroke-width: 1.5;
+    }
+  }
+  /* The one that someone asked to see. */
+  a[aria-current] .map-box {
+    fill: var(--blue-soft);
+    stroke: var(--blue);
+    stroke-width: 2;
+  }
+  .map-name {
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .map-meta {
+    fill: var(--dim);
+    font: 400 10.5px var(--mono);
+    letter-spacing: 0.1em;
+  }
+  .map-block {
+    fill: color-mix(in oklch, var(--sunken) 70%, transparent);
+    stroke: var(--hair-strong);
+    stroke-dasharray: 3 3;
+  }
+  /* The stripe on a box and the dot in a label. */
+  .tone-red .map-mark {
+    fill: var(--red);
+  }
+  .tone-amber .map-mark {
+    fill: var(--amber);
+  }
+  .tone-violet .map-mark {
+    fill: var(--violet);
+  }
+  .tone-blue .map-mark {
+    fill: var(--blue);
+  }
+}
+
+/* ---------- export, fields and roles ---------- */
+
+/* A name with a line about it, and its button at the right end. */
+.entry-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-4);
+  padding: var(--gap-3) 0;
+  border-top: 1px solid var(--hair);
+
+  &:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  &:last-child {
+    padding-bottom: 0;
+  }
+  p {
+    font-size: var(--fs-small);
+  }
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-2);
+  font-size: var(--fs-small);
+
+  input {
+    margin-left: 0;
+  }
+}
+
+/* Several to tick, as many beside each other as fit. */
+.checks {
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: var(--gap-2) var(--gap-3);
+}
+
+/* One of several answers, with what comes of it underneath. */
+.choice {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: baseline;
+  gap: var(--gap-2);
+
+  .hint {
+    display: block;
+  }
+}
+
+/* ---------- dialogs ---------- */
+
+.dialog {
+  --highest: calc(100dvh - var(--keyboard, 0px) - 2rem);
+  bottom: var(--keyboard, 0px); /* above the keyboard on the screen of a phone */
+  width: min(36rem, calc(100vw - 2rem));
+  max-height: var(--highest);
+  padding: 0;
+  border: 1px solid var(--hair-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+
+  &::backdrop {
+    background: oklch(20% 0.02 var(--h-neutral) / 0.45);
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+    max-height: var(--highest);
+  }
+  header,
+  footer {
+    padding: var(--gap-4);
+  }
+  h2 {
+    font-size: 1.125rem;
+  }
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--gap-2);
+    border-top: 1px solid var(--hair);
+
+    /* What is lost for good is not next to what is pressed most. Its words start where the
+       fields do. */
+    [data-other] {
+      margin: 0 auto 0 calc(-1 * var(--gap-3) - 1px);
+
+      /* Three do not fit next to each other on the smallest phones. */
+      @media (width < 22rem) {
+        flex: 0 0 100%;
+        justify-content: flex-start;
+      }
+    }
+  }
+}
+
+.dialog:focus {
+  outline: none;
+}
+
+.dialog-body {
+  display: grid;
+  gap: var(--gap-4);
+  padding: 0 var(--gap-4) var(--gap-4);
+  overflow-y: auto;
+
+  /* Room for the label above a field that is brought into view, and for the ring. */
+  :is(input, select, textarea) {
+    scroll-margin-block: 1.75rem var(--gap-3);
+  }
+}
+
+fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--gap-3);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  legend {
+    padding: 0 0 var(--gap-2);
+    color: var(--blue-ink);
+    font: 400 var(--fs-micro) var(--mono);
+    letter-spacing: var(--track-caps);
+    text-transform: uppercase;
+  }
+  .sheet-head {
+    grid-column: 1 / -1;
+  }
+  /* A heading with nothing under it, such as the one for phones when it is a printer. */
+  &:has(> .field[hidden]):not(:has(> .field:not([hidden]))) {
+    display: none;
+  }
+}
+
+.field {
+  display: grid;
+  gap: 0.25rem;
+  align-content: start;
+  min-width: 0;
+
+  label {
+    color: var(--dim);
+    font-size: var(--fs-small);
+    font-weight: 600;
+  }
+  &:has(textarea) {
+    grid-column: 1 / -1;
+  }
+}
+
+.dialog-errors,
+.issue-list {
+  display: grid;
+  gap: var(--gap-1);
+  font-size: var(--fs-small);
+
+  li {
+    padding-left: var(--gap-3);
+    border-left: 2px solid var(--red);
+  }
+}
+.dialog-errors {
+  margin: 0 var(--gap-4) var(--gap-4);
+  color: var(--red-ink);
+}
+.issue-list li {
+  border-color: var(--hair-strong);
+}
+
+/* These repeat what someone typed, or what a file is called, which can be one endless word. */
+.form-error,
+.dialog-errors,
+.toast {
+  overflow-wrap: anywhere;
+}
+
+.palette {
+  top: 12vh;
+  margin-top: 0;
+  overflow: hidden;
+
+  input {
+    min-height: 3rem;
+    padding-inline: var(--gap-4);
+    border: 0;
+    border-bottom: 1px solid var(--hair);
+    border-radius: 0;
+    font-size: 1.0625rem;
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+  ul {
+    max-height: 50vh;
+    padding: var(--gap-1);
+    overflow-y: auto;
+  }
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--gap-3);
+    padding: var(--gap-2) var(--gap-3);
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-small);
+    white-space: nowrap;
+    cursor: pointer;
+
+    > .muted {
+      flex: 0 1000000 auto;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    &[aria-selected='true'] {
+      background: var(--blue-soft);
+      color: var(--blue-ink);
+    }
+  }
+}
+
+.toast {
+  position: fixed;
+  inset: auto var(--gap-4) max(var(--gap-5), env(safe-area-inset-bottom));
+  z-index: 20;
+  width: fit-content;
+  max-width: 32rem;
+  margin-inline: auto;
+  padding: var(--gap-2) var(--gap-4);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--fs-small);
+  box-shadow: var(--shadow);
+  opacity: 0;
+  translate: 0 0.5rem;
+  pointer-events: none;
+  transition:
+    opacity var(--quick),
+    translate var(--quick);
+
+  &.show {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+.toast-error {
+  background: var(--red);
+  color: #fff;
+
+  [data-theme='dark'] & {
+    color: #000;
+  }
+}
+
+/* ---------- search ---------- */
+
+/* The search field floats over the bottom of the page at any width, so a search that was
+   started on a phone is still there when the phone is unfolded. */
+.searchbar {
+  position: fixed;
+  inset: auto max(var(--gap-3), env(safe-area-inset-right))
+    max(var(--dock-bottom), calc(var(--keyboard, 0px) + var(--gap-2)))
+    max(var(--gap-3), env(safe-area-inset-left));
+  z-index: 4;
+  display: flex;
+  gap: 0.625rem;
+  max-width: 34rem;
+  margin-inline: auto;
+}
+
+.searchbar-field {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--gap-2);
+  min-width: 0;
+  height: var(--dock);
+  padding: 0 0.5rem 0 1.125rem;
+  border: 1px solid var(--edge);
+  border-radius: 99rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+
+  &:focus-within {
+    border-color: var(--blue);
+    outline: 1px solid var(--blue);
+  }
+  input {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--ink);
+    font-size: 1rem;
+
+    &:focus-visible {
+      outline: none;
+    }
+    &::-webkit-search-cancel-button {
+      display: none;
+    }
+  }
+  .btn {
+    color: var(--ink);
+  }
+}
+
+.searchbar-count {
+  flex: none;
+  color: var(--dim);
+  font-size: var(--fs-small);
+  white-space: nowrap;
+}
+
+.searchbar ~ .main .page {
+  padding-bottom: calc(var(--dock) + var(--dock-bottom) + var(--keyboard, 0px) + var(--gap-5));
+}
+
+.search-fab {
+  display: none;
+}
+
+.scopes {
+  display: flex;
+  gap: var(--gap-2);
+  max-width: 78rem;
+  margin-inline: auto;
+  padding: var(--gap-4) var(--gap-5) 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+/* A chip is flat: one border, the text color, and solid blue when it is the one chosen. */
+.chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: var(--control);
+  padding: 0 var(--gap-3);
+  border: 1px solid var(--hair-strong);
+  border-radius: 99rem;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &[aria-pressed='true'] {
+    border-color: var(--blue);
+    background: var(--blue);
+    color: #fff;
+    font-weight: 600;
+
+    [data-theme='dark'] & {
+      color: #000;
+    }
+  }
+}
+
+.results li + li {
+  border-top: 1px solid var(--hair);
+}
+
+.result {
+  display: grid;
+  gap: 0.125rem;
+  padding: var(--gap-2) 0;
+  overflow-wrap: anywhere;
+
+  strong {
+    font-weight: 600;
+  }
+  .muted {
+    font-size: var(--fs-small);
+  }
+  @media (hover: hover) {
+    &:hover strong {
+      color: var(--blue-ink);
+    }
+  }
+}
+
+.topbar-menu,
+.tabrow {
+  display: none;
+}
+
+/* ---------- start ---------- */
+
+.start {
+  grid-column: 1 / -1;
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: var(--gap-5);
+}
+
+.start-card {
+  display: grid;
+  gap: var(--gap-4);
+  max-width: 36rem;
+
+  .mark {
+    width: 3rem;
+    height: 3rem;
+  }
+  h1 {
+    font-size: clamp(2rem, 6vw, 2.75rem);
+  }
+}
+
+.start-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-2);
+}
+
+/* A site that was kept in the browser and does not open any more. */
+.start-aside {
+  display: grid;
+  gap: var(--gap-3);
+  padding: var(--gap-4);
+  border: 1px solid var(--hair-strong);
+  border-left: 3px solid var(--amber);
+  border-radius: var(--radius);
+  background: var(--surface);
+
+  h2 {
+    font-size: var(--fs-body);
+  }
+  > ul {
+    display: grid;
+    gap: var(--gap-4);
+  }
+  > ul > li {
+    display: grid;
+    gap: var(--gap-2);
+  }
+}
+
+/* ---------- navigation by window size ----------
+
+   Wide (60rem and up): the full rail sits beside the page.
+   Medium (40rem to 60rem: tablets, an unfolded phone, a phone on its side): a narrow strip
+   of icons takes its place. The menu button at its top lays the full rail over the page.
+   Compact (under 40rem: a phone held upright): the sections are a row of tabs under the top
+   bar, which has the menu button, and the document itself scrolls.
+
+   Search is at the left of the top bar. Below 60rem on a touch screen, and on anything as
+   narrow as a phone, it is a round button at the bottom right, where a thumb rests. */
+
+.tabbar,
+.scrim {
+  display: none;
+}
+
+.searchbox .wide {
+  display: inline;
+}
+
+.history-btn .icon {
+  display: none;
+}
+
+@media (width < 60rem) {
+  #app {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .rail {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 6;
+    width: min(19rem, 88vw);
+    padding-top: max(var(--gap-4), env(safe-area-inset-top));
+    padding-bottom: max(var(--gap-4), env(safe-area-inset-bottom));
+    box-shadow: var(--shadow);
+    /* No slide: the menu must not sweep across the page when a window is resized past
+       the width where it stops being a fixed column. */
+    translate: -105% 0;
+    visibility: hidden;
+
+    &[data-open='true'] {
+      translate: 0 0;
+      visibility: visible;
+    }
+    .rail-close {
+      display: inline-flex;
+    }
+  }
+
+  /* The page behind an open menu stays put. */
+  html:has(.rail[data-open='true']) {
+    overflow: hidden;
+  }
+
+  .scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    border: 0;
+    background: oklch(20% 0.02 var(--h-neutral) / 0.45);
+  }
+
+  /* The strip: the menu button, then one icon for each section. */
+  .tabbar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--gap-1);
+    padding: var(--gap-3) var(--gap-2);
+    padding-left: max(var(--gap-2), env(safe-area-inset-left));
+    border-right: 1px solid var(--hair);
+    background: var(--surface);
+    overflow-y: auto;
+
+    .btn {
+      flex: none;
+      margin-bottom: var(--gap-2);
+    }
+    a {
+      display: grid;
+      flex: 0 1 var(--control);
+      place-items: center;
+      width: var(--control);
+      min-height: 2rem;
+      border-radius: var(--radius);
+      color: var(--dim);
+
+      @media (hover: hover) {
+        &:hover {
+          background: var(--sunken);
+          color: var(--ink);
+        }
+      }
+      &[aria-current] {
+        background: var(--blue-soft);
+        color: var(--blue-ink);
+      }
+      .icon {
+        width: 1.25rem;
+        height: 1.25rem;
+      }
+    }
+    hr {
+      flex: none;
+      width: 1.5rem;
+      margin: var(--gap-1) 0;
+      border: 0;
+      border-top: 1px solid var(--hair);
+    }
+  }
+
+  /* A phone on its side has round corners, and maybe its camera, at the right. */
+  .topbar,
+  .page {
+    padding-inline: var(--gap-4) max(var(--gap-4), env(safe-area-inset-right));
+  }
+  .history-btn {
+    width: var(--control);
+    padding: 0;
+
+    .icon {
+      display: block;
+    }
+    span {
+      display: none;
+    }
+  }
+  .page {
+    padding-block: var(--gap-4) var(--gap-6);
+  }
+}
+
+@media (width < 40rem), (width < 60rem) and (pointer: coarse) {
+  .searchbox {
+    display: none;
+  }
+  .search-fab {
+    position: fixed;
+    right: max(var(--gap-3), env(safe-area-inset-right));
+    bottom: var(--dock-bottom);
+    z-index: 3; /* over the first column of a list, which stays while the others move */
+    display: grid;
+    place-items: center;
+    width: var(--dock);
+    height: var(--dock);
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--blue);
+    color: #fff;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+
+    /* Nobody looks for it while typing, and the keyboard of a phone would cover half of it. */
+    &:has(~ .main :is(input:not([type='checkbox'], [type='radio']), textarea):focus) {
+      display: none;
+    }
+    [data-theme='dark'] & {
+      color: #000;
+    }
+    .icon {
+      width: 1.5rem;
+      height: 1.5rem;
+      stroke-width: 1.6;
+    }
+  }
+  .page {
+    padding-bottom: calc(var(--dock) + var(--dock-bottom) + var(--gap-5));
+  }
+  /* Beside the round button, halfway up it. */
+  .map-tools {
+    bottom: calc(var(--dock-bottom) + (var(--dock) - var(--control)) / 2);
+    max-width: calc(100% - var(--dock) - 3 * var(--gap-3));
+  }
+}
+@media (40rem <= width < 60rem) and (pointer: coarse) {
+  .topbar-site {
+    display: block;
+  }
+  /* The map gets all of the screen: there would be nothing to press in the top bar. */
+  #app:has(.page-map) .topbar {
+    display: none;
+  }
+}
+
+@media (width < 40rem) {
+  /* On a phone the document itself scrolls, not a panel inside it, so the browser can run
+     the page under its own bars instead of leaving a blank band behind them. */
+  :root {
+    --under-bar: 10rem;
+    --fall: 0 4px 12px -2px; /* Safari cuts it off right above its bar, so it ends before that */
+    scroll-padding-top: calc(
+      max(var(--gap-2), env(safe-area-inset-top)) + 2 * 2.75rem + 2 * var(--gap-2)
+    );
+  }
+  /* The map is as high as the screen and what is under the bar, and moves by itself. */
+  :root:has(.page-map) {
+    overflow: hidden;
+  }
+  #app {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    min-height: 100dvh;
+  }
+  .main {
+    --topbar: calc(
+      max(var(--gap-2), env(safe-area-inset-top)) + var(--control) + var(--gap-2) + 2.75rem + 1px
+    );
+    overflow: visible clip;
+  }
+  /* The menu and the dimming behind it are part of the page here, not pinned to the
+     screen: a phone browser paints its own band behind anything pinned to the bottom
+     edge. The page is held still while the menu is open, so they stay where they are put. */
+  #app {
+    position: relative;
+  }
+  .scrim {
+    position: absolute;
+  }
+  .rail {
+    position: absolute;
+    inset: var(--rail-top, 0) auto auto 0;
+    /* Taller than the screen, so its surface carries on under the browser's bar; the
+       padding keeps the buttons at its foot above that bar. */
+    height: calc(100dvh + var(--under-bar));
+    padding-bottom: calc(var(--under-bar) + max(var(--gap-4), env(safe-area-inset-bottom)));
+  }
+
+  /* On a phone the sections are a row of tabs under the top bar that scrolls sideways,
+     as in SiteGraph 1. Search is the round button at the bottom. */
+  .tabbar {
+    display: none;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+    gap: var(--gap-2);
+    padding-inline: var(--gap-3);
+    padding-top: max(var(--gap-2), env(safe-area-inset-top));
+    padding-bottom: 0;
+
+    .actions {
+      gap: var(--gap-1);
+    }
+  }
+  .tabrow {
+    display: flex;
+    flex: 0 0 auto;
+    width: calc(100% + 2 * var(--gap-3));
+    margin-inline: calc(-1 * var(--gap-3));
+    padding-inline: var(--gap-2);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+    a {
+      display: flex;
+      flex: none;
+      align-items: center;
+      gap: 0.375rem;
+      min-height: 2.75rem;
+      padding: 0 var(--gap-3);
+      border-bottom: 2px solid transparent;
+      color: var(--dim);
+      font-size: var(--fs-small);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    a[aria-current] {
+      border-bottom-color: var(--blue);
+      color: var(--blue-ink);
+      font-weight: 600;
+    }
+  }
+  .topbar-menu {
+    display: inline-flex;
+  }
+  .topbar:not(:has(.actions)) .topbar-site {
+    display: block;
+  }
+  .map-tools {
+    position: fixed; /* the page under it goes on below the screen */
+    left: var(--gap-3); /* as far from the edge as the round button */
+  }
+  .scopes {
+    padding: var(--gap-3) var(--gap-3) 0;
+  }
+  /* The keyboard leaves room for little else than what is found. Where it is looked for, and
+     how much there is, is on these buttons already. Only a chosen role stays in view. */
+  .scopes + .page > .page-head:not(:has(option:checked:not(:first-child))),
+  .scopes + .page > .page-head > :not(.filters) {
+    display: none;
+  }
+  /* One way to search on a phone: the round button narrows these lists in place. */
+  .filters .filter-box:has(:placeholder-shown):not(:focus-within) {
+    display: none;
+  }
+  /* There is no title for the roles to be beside during a search. And one that was typed before
+     the phone was folded is still there, on a line of its own. */
+  .scopes + .page > .page-head > .filters,
+  .page-head:has(.filter-box:focus-within, .filter-box input:not(:placeholder-shown)) > .filters {
+    grid-area: auto / 1 / auto / -1;
+    justify-content: flex-start;
+    margin-left: 0;
+
+    .shown {
+      position: static;
+      white-space: nowrap;
+    }
+  }
+  .page {
+    gap: var(--gap-4);
+    padding-inline: var(--gap-3);
+  }
+  .sheet {
+    --inset: var(--gap-3);
+  }
+  .table td:first-child {
+    min-width: 0;
+  }
+  .toast {
+    bottom: calc(var(--dock) + var(--dock-bottom) + var(--gap-3));
+  }
+
+  /* Dialogs sit at the bottom, where a thumb already is. They stop just short of the
+     edges: a phone browser colours the strips around its own buttons from whatever is
+     pinned to an edge, and a white panel there would leave them bright over a dimmed page. */
+  .dialog:not(.palette) {
+    --highest: calc(92dvh - var(--keyboard, 0px));
+    width: calc(100vw - 2 * var(--gap-2));
+    max-width: none;
+    margin: auto var(--gap-2) var(--gap-2);
+
+    footer {
+      padding-bottom: max(var(--gap-4), env(safe-area-inset-bottom));
+    }
+  }
+}
+
+@media (width < 40rem) {
+  .port {
+    scroll-margin-bottom: calc(45dvh + var(--dock-bottom) + var(--gap-2)); /* what covers it */
+  }
+  /* Safari paints a page on under its own bar, but nothing in it that is pinned: that ends in
+     the middle of a line, right above the bar. So only what has to be is pinned here. */
+  .port-panel {
+    position: static;
+  }
+  /* The faceplate of a 48-port switch is taller than a phone, so the details of the selected
+     port stay pinned to the bottom edge while the ports scroll behind them. For as long they lie
+     over the search button. They are no wider than the card: Safari colors the strip behind its
+     own buttons after what is pinned there and nearly as wide as the window. */
+  .port-layout:has(.port + .port) .port-panel {
+    position: sticky;
+    top: auto;
+    bottom: var(--dock-bottom);
+    z-index: 3; /* over the search button, which comes before it, and under the top bar */
+    grid-template-rows: auto auto minmax(0, 1fr);
+    max-height: 45dvh;
+    margin: 0 calc(-1 * var(--inset) - 1px) calc(-1 * var(--inset) - 1px); /* as the card */
+    padding: var(--gap-3);
+    border: 1px solid var(--hair-strong);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+
+    .icon-btn {
+      display: inline-flex;
+      margin-left: calc(-1 * var(--gap-3));
+    }
+    .port-facts {
+      gap: var(--gap-2);
+      overflow-y: auto;
+    }
+    .port-own {
+      padding-top: var(--gap-2);
+    }
+  }
+  /* What was changed and when on one line, how under it. */
+  .changes li {
+    flex-wrap: wrap;
+    row-gap: 0;
+
+    > a {
+      max-width: 65%;
+    }
+    > span {
+      order: 1;
+      flex-basis: 100%;
+      font-size: var(--fs-small);
+    }
+  }
+}
+
+#map-jump {
+  flex: 0 1 11rem;
+  width: auto;
+  min-width: 0;
+  font-size: var(--fs-small);
+}
+
+/* Half as many addresses in a row, so that a finger can hit one. */
+@media (width < 40rem), (pointer: coarse) {
+  .address-map {
+    --per-row: 16 !important;
+  }
+}
+
+/* Fingers need bigger targets than a pointer does, and iOS zooms the page when a field's
+   text is under 16px. */
+@media (pointer: coarse) {
+  :root {
+    --control: 2.75rem;
+  }
+  input:not([type='checkbox'], [type='radio']),
+  :is(select, .filters select, #map-jump),
+  textarea {
+    font-size: 1rem;
+  }
+  .rail nav a {
+    padding-block: 0.6875rem;
+  }
+  .port-layout {
+    --port: 2.25rem;
+    --gap: 0.3125rem;
+    --inset: var(--gap-3);
+  }
+  .port {
+    height: 2.5rem;
+  }
+  .check {
+    min-height: 2.25rem;
+  }
+  .checks {
+    row-gap: 0;
+  }
+  .sheet-head .btn,
+  .port-panel header .btn,
+  .rows li .btn {
+    min-height: 2.25rem;
+  }
+  .sheet-head .icon-btn {
+    width: 2.25rem;
+  }
+  /* A link in a line of text also answers a little above and below it. */
+  .link {
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -0.625rem 0;
+    }
+  }
+  .group {
+    padding-block: 0;
+
+    summary {
+      padding-block: 0.75rem;
+    }
+  }
+  details:not(.group) summary {
+    padding-block: 0.625rem;
+  }
+  .tree-row,
+  .palette li,
+  .menu button,
+  .menu label {
+    padding-block: 0.6875rem;
+  }
+  .table th {
+    height: 2.75rem;
+  }
+  .closet-row {
+    padding-block: 0.375rem;
+  }
+  .unit > a {
+    padding-block: 0.6875rem;
+  }
+  .mouse-only {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* Paper gets the page and nothing to press. It is narrow enough for the icon strip and the
+   round search button, so those have to go as well as what a wide window shows. */
+@media print {
+  .rail,
+  .scrim,
+  .tabbar,
+  .topbar,
+  .search-fab,
+  .searchbar,
+  .scopes,
+  .actions,
+  .btn,
+  .copy,
+  .up,
+  .sheet-head .link,
+  .map-tools,
+  .inline-form,
+  .screen-only,
+  #toast {
+    display: none !important;
+  }
+  #app,
+  .main {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* What a list is limited to has to be on the paper too. An empty filter says nothing. */
+  .filters:not(:has(.muted:not(:empty))),
+  .filter-box:has(:placeholder-shown),
+  .filters select:has(> :first-child:checked) {
+    display: none;
+  }
+  .print-only {
+    display: inline;
+  }
+  /* Browsers leave the color behind it out, and then the text would seem to be indented. */
+  .tag {
+    padding-inline: 0;
+  }
+  /* Every sheet of paper gets the headings. Browsers leave out of that what sticks to the
+     window, and buttons, so a heading that sorts is plain text here. */
+  .table-fit th {
+    position: static;
+
+    &[data-label]::before {
+      content: attr(data-label);
+    }
+  }
+  .sort {
+    display: none;
+  }
+  .table td {
+    padding-block: 0.3125rem;
+  }
+  /* Paper cannot be scrolled sideways. Where someone chose more columns than fit on it, they
+     share its width, and what is in them can take more than one line. */
+  @container table (width < 1em) {
+    .table-scroll {
+      overflow: visible;
+    }
+    .table-fit .table {
+      min-width: 0 !important;
+    }
+    .table-fit th {
+      width: auto !important;
+    }
+    .table-fit :is(th, td) {
+      padding-inline: var(--gap-1);
+      font-size: 0.625rem;
+      line-height: 1.4;
+      overflow-wrap: break-word;
+      white-space: normal;
+    }
+    .table-fit :is(th, td):first-child {
+      position: static;
+      box-shadow: none;
+      animation: none;
+    }
+    .table-fit :is(th, td) :is(.row-link, .mid, .mid-a, .mid-b, .tag, .mono) {
+      display: inline;
+      font-size: inherit;
+      white-space: normal;
+    }
+  }
+  .sheet:not(:has(.table)):not(:has(.group)),
+  .group,
+  tr {
+    break-inside: avoid;
+  }
+  /* All of the map on one sheet, whatever part of it was in view. */
+  .map-frame {
+    padding: 0;
+    overflow: visible;
+    background: none;
+  }
+  .map-dots {
+    display: none;
+  }
+  .map {
+    width: 100% !important;
+    height: auto !important;
+    min-width: 0 !important;
+    max-height: 98vh;
+  }
+}
+
+/* A short screen, such as a phone on its side: the strip closes up so that every icon still fits
+   without scrolling, and the page gets what the space around everything else can spare. */
+@media (width >= 40rem) and (height < 30rem) {
+  .main {
+    --topbar: calc(var(--control) + 2 * var(--gap-1) + 1px);
+    scroll-padding-top: calc(var(--topbar) + var(--gap-2));
+  }
+  .topbar {
+    padding-block: var(--gap-1);
+  }
+  .page {
+    gap: var(--gap-3);
+    padding-top: var(--gap-2);
+  }
+  .tabbar {
+    gap: 0;
+    padding-block: var(--gap-1) 0;
+
+    .btn {
+      margin-bottom: 0;
+    }
+    a {
+      min-height: 1.5rem;
+    }
+    /* There is room for ten. This one is used least, and is in the menu all the same. */
+    a[href='#/fields'] {
+      display: none;
+    }
+    hr {
+      margin: 0;
+    }
+  }
+}

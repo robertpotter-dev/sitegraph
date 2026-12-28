@@ -1,0 +1,43 @@
+{
+  "name": "sitegraph",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Document one site as one file you own: devices, ports, cabling, racks, addressing and circuits.",
+  "license": "MIT",
+  "author": "Robert E. Potter",
+  "homepage": "https://sitegraph.robertpotter.workers.dev/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/robertpotter-dev/sitegraph.git"
+  },
+  "bugs": "https://github.com/robertpotter-dev/sitegraph/issues",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node tools/serve.mjs",
+    "build": "node tools/build.mjs",
+    "preview": "node tools/serve.mjs 4174 dist",
+    "site": "node tools/build.mjs && node tools/site.mjs",
+    "site:preview": "node tools/serve.mjs 4176 _site",
+    "test": "node --test",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint --max-warnings=0 .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "docs": "node tools/schema-doc.mjs",
+    "sample": "node tools/sample.mjs",
+    "icon": "node tools/icon.mjs",
+    "release:notes": "node tools/release-notes.mjs",
+    "verify": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run site"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "esbuild": "^0.25.0",
+    "eslint": "^9.0.0",
+    "globals": "^16.0.0",
+    "prettier": "^3.0.0",
+    "typescript": "^5.6.0"
+  }
+}

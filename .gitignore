@@ -1,0 +1,16 @@
+# What npm and the build make
+node_modules/
+dist/
+_site/
+
+# Local agent, editor and system files
+.claude/
+.cursor/
+.vscode/
+.idea/
+.DS_Store
+*.log
+
+# Never a real site's file, and never a key
+.env
+.env.*

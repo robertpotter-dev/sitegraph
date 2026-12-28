@@ -1,0 +1,9 @@
+{
+  // What Cloudflare publishes: only the folder _site/, which "npm run verify" makes.
+  "name": "sitegraph",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./_site",
+    "not_found_handling": "404-page",
+  },
+}

@@ -1,0 +1,35 @@
+name: Release
+
+# A tag such as v2.0.1 publishes that version. docs/RELEASING.md has the steps before it.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - name: The tag is the version in package.json
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+      - run: npm run verify
+      - name: Notes and checksum
+        run: |
+          node tools/release-notes.mjs > "$RUNNER_TEMP/notes.md"
+          cd dist && shasum -a 256 sitegraph.html > SHA256SUMS.txt
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "$GITHUB_REF_NAME" dist/sitegraph.html dist/SHA256SUMS.txt
+          --title "SiteGraph ${GITHUB_REF_NAME#v}"
+          --notes-file "$RUNNER_TEMP/notes.md"
+          --verify-tag

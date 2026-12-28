@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Document one site as one file you own: devices, ports, cabling, racks, addressing and circuits."
+    />
+    <title>SiteGraph · Network documentation in one file you own</title>
+    <link rel="icon" href="styles/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="styles/icon.png" />
+    <meta name="apple-mobile-web-app-title" content="SiteGraph" />
+    <script src="src/theme.js"></script>
+    <link rel="stylesheet" href="styles/tokens.css" />
+    <link rel="stylesheet" href="styles/app.css" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>
+      <h1>SiteGraph: one site, one file, yours</h1>
+      <p>
+        SiteGraph documents what is actually installed at a site: devices and their ports, cabling
+        and wall jacks, racks and rooms, networks and addresses, internet circuits, and the people
+        who use them. The whole site is kept as one JSON file that you own.
+      </p>
+      <p>
+        From the cabling it draws the topology, shows any device's path to the internet hop by hop,
+        and lists what would lose its connection if a device failed. It checks every change against
+        the rules of the format, keeps a history that can be undone, and exports the map as a PDF
+        and the records to a spreadsheet, CSV, a Neo4j script or a plain-language digest.
+      </p>
+      <p>
+        It runs entirely in this browser, with no server, no account and no network requests, so it
+        needs JavaScript turned on to work.
+      </p>
+    </noscript>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
